@@ -5,22 +5,20 @@ import { useRouter } from "next/navigation";
 
 const categoryColors: Record<string, string> = {
   AI: "#6366f1",
+  芯片: "#ec4899",
   硬件: "#0071e3",
   软件: "#10b981",
-  航天: "#f59e0b",
-  芯片: "#ec4899",
-  机器人: "#8b5cf6",
+  航天: "#8b5cf6",
+  机器人: "#a855f7",
+  汽车: "#14b8a6",
+  金融: "#f59e0b",
+  安全: "#ef4444",
+  商业: "#f97316",
+  科技: "#6b7280",
 };
 
-interface NewsItem {
-  title: string;
-  summary: string;
-  source: string;
-  category: string;
-  publishedAt: string;
-}
-
-export default function NewsCard({ item, index }: { item: NewsItem; index: number }) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function NewsCard({ item, index }: { item: any; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -28,7 +26,7 @@ export default function NewsCard({ item, index }: { item: NewsItem; index: numbe
   const [pressed, setPressed] = useState(false);
   const [hovered, setHovered] = useState(false);
 
-  const c = categoryColors[item.category] || "#0071e3";
+  const c = categoryColors[item.category] || "#6b7280";
 
   const move = (e: React.MouseEvent) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -52,6 +50,7 @@ export default function NewsCard({ item, index }: { item: NewsItem; index: numbe
       s: item.summary || "",
       src: item.source || "",
       c: item.category || "",
+      u: item.url || "",
     });
     router.push(`/article?${params.toString()}`);
   };

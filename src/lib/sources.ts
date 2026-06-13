@@ -1,36 +1,63 @@
 export interface NewsSource {
-  name: string;        // 来源名称，如 "36氪"
-  url: string;         // 网页地址
-  selectors: {
-    container: string;  // 每条新闻的外层容器
-    title: string;      // 标题选择器
-    link: string;       // 链接选择器
-    summary?: string;   // 摘要选择器（可选）
-  };
-  baseUrl: string;     // 用于拼接相对链接
+  name: string;
+  url: string;           // RSS 地址
+  type: "rss";
+  baseUrl: string;
 }
 
-// 新闻源配置
 export const newsSources: NewsSource[] = [
   {
     name: "IT之家",
-    url: "https://www.ithome.com",
-    selectors: {
-      container: ".new-list .new",       // 每条新闻的外框
-      title: ".title a",                  // 标题
-      link: ".title a",                   // 链接
-    },
+    url: "https://www.ithome.com/rss",
+    type: "rss",
     baseUrl: "https://www.ithome.com",
   },
   {
     name: "Solidot",
-    url: "https://www.solidot.org",
-    selectors: {
-      container: ".block_m",              // 每条新闻外框
-      title: ".bg_htit a, .bg_htit b a",  // 标题
-      link: ".bg_htit a",                 // 链接
-      summary: ".p_mainnew",              // 摘要
-    },
+    url: "https://www.solidot.org/index.rss",
+    type: "rss",
     baseUrl: "https://www.solidot.org",
+  },
+  {
+    name: "少数派",
+    url: "https://sspai.com/feed",
+    type: "rss",
+    baseUrl: "https://sspai.com",
+  },
+  {
+    name: "开源中国",
+    url: "https://www.oschina.net/news/rss",
+    type: "rss",
+    baseUrl: "https://www.oschina.net",
+  },
+  {
+    name: "极客公园",
+    url: "https://www.geekpark.net/feed",
+    type: "rss",
+    baseUrl: "https://www.geekpark.net",
+  },
+  {
+    name: "ReadHub",
+    url: "https://readhub.cn/topics/rss",
+    type: "rss",
+    baseUrl: "https://readhub.cn",
+  },
+  {
+    name: "华尔街见闻",
+    url: "https://wallstreetcn.com/rss",
+    type: "rss",
+    baseUrl: "https://wallstreetcn.com",
+  },
+  {
+    name: "财联社",
+    url: "https://www.cls.cn/rss",
+    type: "rss",
+    baseUrl: "https://www.cls.cn",
+  },
+  {
+    name: "InfoQ",
+    url: "https://www.infoq.cn/feed",
+    type: "rss",
+    baseUrl: "https://www.infoq.cn",
   },
 ];
